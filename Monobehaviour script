@@ -1,0 +1,28 @@
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public float speed;
+    public float forwardInput;
+    public float turnspeed;
+    public float horizontalInput;
+    public bool InCar = true;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    { // set turnspeed to at least 50 in script and apply to Your veichle 
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * forwardInput);
+        forwardInput = Input.GetAxis("Vertical");
+        horizontalInput = Input.GetAxis("Horizontal");
+        transform.Rotate(Vector3.up, turnspeed * horizontalInput * Time.deltaTime);
+      
+        }
+
+    }
+
+    
